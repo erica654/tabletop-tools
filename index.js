@@ -6,7 +6,7 @@
  * @returns {boolean} whether the wizard can cast the spell
  */
 function canCastSpell(isSpellPrepared, hasScroll) {
-  // TODO
+  return isSpellPrepared || hasScroll
 }
 
 /**
@@ -17,7 +17,7 @@ function canCastSpell(isSpellPrepared, hasScroll) {
  * @returns {boolean} whether the creature is hidden from the observer
  */
 function isHidden(hiding, aware) {
-  // TODO
+  return hiding || !aware 
 }
 
 /**
@@ -28,7 +28,7 @@ function isHidden(hiding, aware) {
  * @returns {boolean} whether the strike hits
  */
 function doesStrikeHit(attack, ac) {
-  // TODO
+  return attack >= ac 
 }
 
 /**
@@ -39,7 +39,7 @@ function doesStrikeHit(attack, ac) {
  * @returns {boolean} whether the strike is a critical hit
  */
 function doesStrikeCrit(attack, ac) {
-  // TODO
+  return attack >= 10 + ac 
 }
 
 /**
@@ -51,7 +51,7 @@ function doesStrikeCrit(attack, ac) {
  * @returns {number} total hit points after healing
  */
 function heal(maxHp, currentHp, healAmount) {
-  // TODO
+  return Math.min(maxHp + currentHp + healAmount)  
 }
 
 /**
@@ -71,7 +71,13 @@ function heal(maxHp, currentHp, healAmount) {
  * @returns {number} the character's proficiency bonus
  */
 function getProficiencyBonus(level, rank) {
-  // TODO
+  switch (rank) {
+    case 'untrained': return 0;
+    case 'trained':   return level + 2;
+    case 'expert':    return level + 4;
+    case 'master':    return level + 6;
+    case 'legendary': return level + 8;
+  }
 }
 
 /**
@@ -85,7 +91,8 @@ function getProficiencyBonus(level, rank) {
  * @returns {number} the cover bonus to AC
  */
 function getCoverBonus(behindObstacle, takingCover) {
-  // TODO
+  if (!behindObstacle) return 0;
+  return takingCover ? 4 : 2;
 }
 
 /**
@@ -101,7 +108,9 @@ function getCoverBonus(behindObstacle, takingCover) {
  * @returns {number} the creature's remaining HP after taking damage
  */
 function getRemainingHp(maxHp, currentHp, damage) {
-  // TODO
+   if (damage >= 2 * maxHp) return -1;
+  const remaining = currentHp - damage;
+  return remaining < 0 ? 0 : remaining;
 }
 
 /**
@@ -113,7 +122,10 @@ function getRemainingHp(maxHp, currentHp, damage) {
  * @returns {boolean} whether the creature can see
  */
 function canSee(light, vision) {
-  // TODO
+   if (light === 'bright') return true;
+  if (light === 'dim') return vision === 'low-light' || vision === 'dark';
+  if (light === 'dark') return vision === 'dark';
+  return false;
 }
 
 /**
@@ -127,5 +139,7 @@ function canSee(light, vision) {
  * @returns {number} damage dealt by the strike
  */
 function getStrikeDamage(attack, ac, damage) {
-  // TODO
+  if (doesStrikeCrit(attack, ac)) return damage * 2;
+  if (doesStrikeHit(attack, ac)) return damage;
+  return 0;
 }
